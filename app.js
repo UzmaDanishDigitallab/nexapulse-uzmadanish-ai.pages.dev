@@ -18,6 +18,9 @@ function injectModal() {
   const div = document.createElement("div");
   div.id = "payModal";
   div.className = "modal";
+  div.setAttribute("role", "dialog");
+  div.setAttribute("aria-modal", "true");
+  div.setAttribute("aria-labelledby", "modalTitle");
   div.innerHTML = `
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -33,7 +36,7 @@ function injectModal() {
           <div style="font-size:12px; color:var(--muted);">UPI ID</div>
           <div style="display:flex; gap:8px; align-items:center; margin:4px 0 10px;">
             <strong style="color:var(--gold);">${UPI_ID}</strong>
-            <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="copyUpi()">Copy</button>
+            <button type="button" class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="copyUpi(this)">Copy</button>
           </div>
           <a id="upiGenericLink" class="btn btn-gold" style="width:100%;">Pay via Any UPI App →</a>
         </div>
@@ -111,9 +114,12 @@ function closePayModal() {
   document.getElementById("payModal")?.classList.remove("open");
 }
 
-function copyUpi() {
-  navigator.clipboard?.writeText(UPI_ID);
-  alert(`Copied: ${UPI_ID}`);
+function copyUpi(btn) {
+  navigator.clipboard?.writeText(UPI_ID).then(() => {
+    if (!btn) return;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => (btn.textContent = "Copy"), 1500);
+  });
 }
 
 function calcROI() {
@@ -148,4 +154,44 @@ async function loadCryptoTicker() {
 document.addEventListener("DOMContentLoaded", () => {
   loadCryptoTicker();
   calcROI();
+});
+
+function toggleNav() {
+  const nav = document.getElementById("mainNav");
+  const btn = document.querySelector(".nav-toggle");
+  if (!nav) return;
+  const open = nav.classList.toggle("open");
+  btn?.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function calcPositionSize() {
+  const cap = parseFloat(document.getElementById("riskCap")?.value || 0);
+  const pct = parseFloat(document.getElementById("riskPct")?.value || 0);
+  const slPct = parseFloat(document.getElementById("slPct")?.value || 0);
+  const out = document.getElementById("posOutput");
+  if (!out) return;
+  if (cap <= 0 || pct <= 0 || slPct <= 0) {
+    out.textContent = "Enter valid positive values.";
+    return;
+  }
+  const maxLoss = cap * (pct / 100);
+  const posSize = maxLoss / (slPct / 100);
+  out.textContent = `Max Loss: $${maxLoss.toFixed(2)} | Recommended Position Size: $${posSize.toFixed(2)}`;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePayModal();
+});
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-share]");
+  if (!btn) return;
+  const data = { title: document.title, url: location.href };
+  if (navigator.share) {
+    navigator.share(data).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(location.href).then(() => {
+      btn.textContent = "Link copied ✓";
+    });
+  }
 });
