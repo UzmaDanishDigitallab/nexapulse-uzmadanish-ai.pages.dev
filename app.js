@@ -81,7 +81,7 @@ function injectModal() {
       });
       const json = await res.json();
       if (json.success) {
-        status.style.color = "#22c55e";
+        status.style.color = "#e0b35a";
         status.textContent = "Order received! Verify credit in your UPI app, then deliver within 15–30 mins.";
         e.target.reset();
       } else {
@@ -194,4 +194,29 @@ document.addEventListener("click", (e) => {
       btn.textContent = "Link copied ✓";
     });
   }
+});
+
+/* v7: live ticker refresh every 60s */
+document.addEventListener("DOMContentLoaded", function () {
+  const el = document.getElementById("livePrices");
+  if (!el) return;
+  const coins = [["bitcoin", "BTC"], ["solana", "SOL"], ["binancecoin", "BNB"], ["ethereum", "ETH"]];
+  const fmt = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: n < 10 ? 4 : 2 });
+  const key = "ud_crypto_cache_v2";
+  async function refreshPrices() {
+    try {
+      const url = "https://api.coingecko.com/api/v3/simple/price?ids=" + coins.map(c => c[0]).join(",") + "&vs_currencies=usd";
+      const r = await fetch(url);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const txt = coins.map(([id, sym]) => sym + " " + fmt(j[id].usd)).join(" \u2022 ");
+      el.textContent = txt;
+      localStorage.setItem(key, txt);
+    } catch (e) {
+      const cached = localStorage.getItem(key);
+      if (cached) el.textContent = cached;
+    }
+  }
+  refreshPrices();
+  setInterval(refreshPrices, 60000);
 });

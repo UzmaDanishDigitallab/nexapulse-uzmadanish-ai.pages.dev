@@ -1,16 +1,16 @@
 :root {
-  --bg: #050811;
+  --bg: #0a0608;
   --surface: rgba(14, 21, 38, 0.9);
   --surface-2: rgba(18, 28, 52, 0.85);
   --surface-gold: rgba(30, 23, 10, 0.92);
   --border: rgba(255, 255, 255, 0.11);
-  --gold: #f5c542;
+  --gold: #e0b35a;
   --gold-2: #d49b16;
-  --cyan: #22d3ee;
-  --emerald: #22c55e;
+  --cyan: #e0475f;
+  --emerald: #e0b35a;
   --danger: #ef4444;
   --text: #eef2ff;
-  --muted: #9aa7c2;
+  --muted: #c9b8bd;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -257,3 +257,19 @@ th { background: rgba(245, 197, 66, 0.12); color: var(--gold); }
 /* v4: sticky bundle button must not overlap the Social Bar */
 .sticky-bundle { left: 18px; right: auto; }
 @media (max-width: 600px) { .sticky-bundle { display: none; } }
+
+/* v6: homepage polish */
+.diagram-img[src*="ai-power-architect"] { height: 240px !important; object-fit: contain !important; background: #140709; }
+footer { padding-bottom: 88px !important; }
+@media (max-width: 600px) { footer { padding-bottom: 28px !important; } }
+
+/* v7 */
+.footer-brand-gold { color: #e0b35a; font-size: 18px; font-weight: 800; letter-spacing: .2px; }
+
+/* v10 */
+.search-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(224,179,90,.3);background:#15090d;color:#f7efe6;font-size:15px;margin:12px 0 16px;}
+.bar{height:8px;background:rgba(224,179,90,.15);border-radius:99px;overflow:hidden;margin:10px 0 4px;}
+.bar > i{display:block;height:100%;width:0;background:#e0b35a;transition:width .3s;}
+.lesson{display:block;padding:12px 14px;border:1px solid rgba(224,179,90,.2);border-radius:12px;margin:8px 0;cursor:pointer;}
+.lesson input{margin-right:8px;}
+.lesson span{display:block;color:#c9b8bd;font-size:14px;margin-top:4px;}

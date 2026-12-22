@@ -15,7 +15,7 @@
 - assets/quantum-vs-classical.svg: temporary diagram. Original PNG mile to assets/ me rakho aur index.html aur quantum-ai.html me path ".png" kar do.
 
 ## 4. Ads (Adsterra)
-- Top par Native Banner: live.
+- Native Banner: bottom par (footer se pehle), live.
 - Footer me Banner 300x250: live.
 - Social Bar: live, </body> se upar.
 - Popunder: nahi lagaya.
